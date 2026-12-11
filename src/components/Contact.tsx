@@ -3,6 +3,7 @@ import { COPY } from '../data/copy';
 import { SITE, whatsappLink } from '../data/site';
 import { useI18n } from '../lib/i18n';
 import { scrollToTarget } from '../lib/scroll';
+import { CvDownload } from './CvDownload';
 
 export function Contact() {
   const { t } = useI18n();
@@ -37,6 +38,7 @@ export function Contact() {
             </a>
           ))}
         </div>
+        <CvDownload variant="block" />
       </div>
       <footer className="foot">
         <Logo className="foot__logo" />

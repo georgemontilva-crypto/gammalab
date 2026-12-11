@@ -3,6 +3,7 @@ import { Logo } from '../brand/Logo';
 import { COPY } from '../data/copy';
 import { useI18n } from '../lib/i18n';
 import { lockScroll, scrollToTarget } from '../lib/scroll';
+import { CvDownload } from './CvDownload';
 
 const LINKS = [
   { id: 'proyectos', label: COPY.nav.work },
@@ -74,6 +75,7 @@ export function Nav() {
         ))}
       </nav>
       <div className="nav__tools">
+        <CvDownload variant="nav" />
         <button
           type="button"
           className="lang"
@@ -106,6 +108,9 @@ export function Nav() {
             {t(l.label)}
           </a>
         ))}
+        <div className="menu__cv">
+          <CvDownload variant="block" />
+        </div>
       </div>
     </header>
   );

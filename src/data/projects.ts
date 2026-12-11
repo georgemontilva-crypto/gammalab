@@ -7,7 +7,7 @@ export type Project = {
   /** Identificador único; también es el nombre de archivo de las capturas en src/shots. */
   slug: string;
   name: string;
-  /** Enlace público. */
+  /** Enlace público. Vacío ("") si el proyecto no está publicado: se muestra como demo privada. */
   url: string;
   kind: L10n;
   blurb: L10n;
@@ -23,6 +23,10 @@ export type Project = {
 };
 
 export const PROJECTS = raw as Project[];
+
+/** Lo que aparece en la barra de la ventana: el dominio o, sin enlace público, «Demo privada». */
+export const placeOf = (p: Pick<Project, 'url'>, lang: Lang) =>
+  p.url ? domainOf(p.url) : lang === 'en' ? 'Private demo' : 'Demo privada';
 
 export const domainOf = (url: string) => {
   try {

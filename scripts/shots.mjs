@@ -19,7 +19,10 @@ const OUT = fileURLToPath(new URL('src/shots/', ROOT));
 const projects = JSON.parse(await readFile(new URL('src/data/projects.json', ROOT), 'utf8'));
 const only = process.argv.slice(2).filter(Boolean);
 // Los proyectos con "shotSkip": true solo se capturan si se piden por su slug.
-const list = only.length ? projects.filter((p) => only.includes(p.slug)) : projects.filter((p) => !p.shotSkip);
+// Los que no tienen enlace público no se pueden capturar: sus imágenes se copian a mano en src/shots.
+const list = (only.length ? projects.filter((p) => only.includes(p.slug)) : projects.filter((p) => !p.shotSkip)).filter(
+  (p) => p.url,
+);
 
 // Botones típicos de ventanas de edad, cookies y avisos.
 const GATE =

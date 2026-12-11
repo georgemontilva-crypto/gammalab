@@ -36,6 +36,30 @@
     "hue": 95
   },
   {
+    "slug": "staynow",
+    "name": "StayNow",
+    "url": "",
+    "kind": { "es": "Plataforma inmobiliaria", "en": "Real estate platform" },
+    "blurb": {
+      "es": "Venta, alquiler a largo plazo y estadías por noche en un mismo sitio: publicaciones revisadas, reservas con cobro protegido, contratos con cuotas y recibos, agencias con agentes y panel de administración.",
+      "en": "Sales, long-term rentals and nightly stays in one place: reviewed listings, bookings with protected payments, leases with installments and receipts, agencies with agents and an admin panel."
+    },
+    "tags": ["Inmobiliaria", "React", "tRPC", "MySQL"],
+    "hue": 215
+  },
+  {
+    "slug": "nuhealth",
+    "name": "NuHealth",
+    "url": "",
+    "kind": { "es": "Sistema clínico", "en": "Clinic system" },
+    "blurb": {
+      "es": "Sistema para clínicas que funciona sin internet: historias, agenda, laboratorio, farmacia, hospitalización y caja, con instalador para Windows. Incluye una app del paciente con resultados, citas, videoconsulta y firmas.",
+      "en": "A clinic system that works offline: records, scheduling, lab, pharmacy, inpatient care and billing, with a Windows installer. It includes a patient app with results, appointments, video visits and signatures."
+    },
+    "tags": ["Salud", "Escritorio", "PWA", "PostgreSQL"],
+    "hue": 170
+  },
+  {
     "slug": "breeze",
     "name": "Breeze",
     "url": "https://breeze-production-c55d.up.railway.app/",

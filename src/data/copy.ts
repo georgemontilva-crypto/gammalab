@@ -55,6 +55,11 @@ export const COPY = {
     ),
     shotNote: c('Desplázate dentro de la ventana para recorrer la página.', 'Scroll inside the window to browse the page.'),
     keys: c('Esc cierra. Las flechas cambian de proyecto.', 'Esc closes. Arrow keys switch project.'),
+    noShot: c('Este proyecto no tiene enlace público.', 'This project has no public link.'),
+    private: c(
+      'Proyecto privado: no tiene enlace público. Pídenos una demostración.',
+      'Private project: it has no public link. Ask us for a demo.',
+    ),
   },
   term: {
     title: c('Pregúntanos lo que quieras.', 'Ask us anything.'),
@@ -68,6 +73,7 @@ export const COPY = {
       c('Ver proyectos', 'See projects'),
       c('¿Con qué trabajan?', 'What do you work with?'),
       c('Contacto', 'Contact'),
+      c('Descargar CV', 'Download CV'),
     ],
   },
   studio: {
@@ -120,6 +126,16 @@ export const COPY = {
     whatsappText: c('Hola, quiero cotizar un proyecto.', "Hi, I'd like a quote for a project."),
     github: c('Ver GitHub', 'See GitHub'),
     instagram: c('Ver Instagram', 'See Instagram'),
+  },
+  cv: {
+    short: c('CV', 'CV'),
+    title: c('Descarga mi CV', 'Download my CV'),
+    who: c('Jorge Torres, fundador de Gamma Lab', 'Jorge Torres, founder of Gamma Lab'),
+    group: c('Descargar el CV', 'Download the CV'),
+    es: c('Descargar el CV en español', 'Download the CV in Spanish'),
+    en: c('Descargar el CV en inglés', 'Download the CV in English'),
+    esShort: c('Español', 'Spanish'),
+    enShort: c('Inglés', 'English'),
   },
   footer: {
     top: c('Volver arriba', 'Back to top'),

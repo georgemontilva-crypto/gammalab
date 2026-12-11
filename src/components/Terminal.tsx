@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Reac
 import type { OpenProject } from '../App';
 import { COPY } from '../data/copy';
 import { PROJECTS, type Lang } from '../data/projects';
-import { SITE, STACK, whatsappLink } from '../data/site';
+import { CV_FILES, SITE, STACK, whatsappLink } from '../data/site';
 import { useI18n } from '../lib/i18n';
 import { prefersReducedMotion, scrollToTarget } from '../lib/scroll';
 
@@ -34,6 +34,7 @@ function findProject(q: string) {
 
 // Cada tema se reconoce por palabras sueltas, en español o en inglés.
 const TOPICS: { id: string; re: RegExp }[] = [
+  { id: 'cv', re: /\bcv\b|curricul|resume|hoja de vida/ },
   { id: 'contact', re: /contact|escrib|correo|email|mail|whatsapp|telefono|llamar|hablar|cotiz|presupuesto|precio|cuanto|cuesta|price|quote|cost|hire|contrat/ },
   { id: 'projects', re: /proyecto|project|portafolio|portfolio|trabajos|clientes|clients|webs|sitios|sites|\bls\b|lista|list/ },
   { id: 'services', re: /servicio|service|que hacen|que hace|hacen|ofrecen|offer|what do you do|do you do|pueden hacer|desarrollan|tienda|app|diseno|design|branding/ },
@@ -115,6 +116,16 @@ export function Terminal({ onOpen }: { onOpen: OpenProject }) {
                 <i key={s}>{s}</i>
               ))}
             </span>,
+          ];
+        case 'cv':
+          return [
+            tx(l, 'El CV de Jorge Torres, fundador del estudio:', 'The CV of Jorge Torres, the studio founder:'),
+            <a href={CV_FILES.es} download="Jorge-Torres-CV-ES.pdf">
+              {tx(l, 'Descargar en español (PDF)', 'Download in Spanish (PDF)')}
+            </a>,
+            <a href={CV_FILES.en} download="Jorge-Torres-CV-EN.pdf">
+              {tx(l, 'Descargar en inglés (PDF)', 'Download in English (PDF)')}
+            </a>,
           ];
         case 'contact': {
           const rows: Answer = [];

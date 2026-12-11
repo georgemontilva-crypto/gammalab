@@ -19,7 +19,8 @@ npm start       # sirve /dist (lo que usa Railway)
 | Qué | Archivo |
 | --- | --- |
 | Proyectos (nombre, enlace, textos, etiquetas) | `src/data/projects.json` |
-| Correo, WhatsApp, GitHub, Instagram y stack | `src/data/site.ts` |
+| Correo, WhatsApp, GitHub, Instagram, stack y archivos del CV | `src/data/site.ts` |
+| Contenido del CV (español e inglés) | `scripts/cv/content.mjs` |
 | Textos de la web en español e inglés | `src/data/copy.ts` |
 | Colores y tipografías | primeras líneas de `src/styles.css` |
 
@@ -27,6 +28,28 @@ npm start       # sirve /dist (lo que usa Railway)
 
 Copia un bloque de `src/data/projects.json` y cambia sus datos. El `slug` debe ser
 único, en minúsculas y con guiones: también es el nombre de sus capturas.
+
+**Proyecto sin enlace público** (StayNow, NuHealth): deja `"url": ""`. La web lo
+muestra como «Demo privada», sin botón de visitar ni vista en vivo, y la acción de
+capturas lo salta. Sus imágenes se copian a mano en `src/shots` con estos nombres
+(WebP, JPG o PNG):
+
+| Archivo | Para qué | Tamaño sugerido |
+| --- | --- | --- |
+| `slug.webp` | ventana del túnel | 1440 × 900 |
+| `slug-full.webp` | ficha, escritorio (página entera) | 1440 de ancho |
+| `slug-mobile.webp` | ficha, móvil (página entera) | 390 de ancho |
+| `slug-phone.webp` | baraja del teléfono | 390 × 700 |
+
+## CV
+
+El botón «CV» (barra superior, menú del teléfono, contacto y la terminal) descarga
+`public/cv/Jorge-Torres-CV-ES.pdf` o `-EN.pdf`. Para cambiar el contenido edita
+`scripts/cv/content.mjs` y vuelve a generarlos (necesita Google Chrome instalado):
+
+```bash
+npm run cv
+```
 
 ## Capturas de las webs
 

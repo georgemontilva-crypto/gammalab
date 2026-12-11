@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { OpenProject } from '../App';
 import { COPY } from '../data/copy';
-import { PROJECTS, domainOf } from '../data/projects';
+import { PROJECTS, placeOf } from '../data/projects';
 import { useI18n } from '../lib/i18n';
 import { useScramble } from '../lib/scramble';
 import { scrollToTarget } from '../lib/scroll';
@@ -23,7 +23,7 @@ const progressOf = (i: number) => (i * GAP + START) / SPAN;
  * proyecto es una ventana de navegador suspendida en el espacio.
  */
 export function Tunnel({ onOpen, toggle }: { onOpen: OpenProject; toggle: ReactNode }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const section = useRef<HTMLElement>(null);
   const sticky = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
@@ -256,7 +256,7 @@ export function Tunnel({ onOpen, toggle }: { onOpen: OpenProject; toggle: ReactN
                 >
                   <span className="win__bar">
                     <i />
-                    <span className="win__url">{domainOf(p.url)}</span>
+                    <span className="win__url">{placeOf(p, lang)}</span>
                   </span>
                   <span className="win__view">
                     {shots.hero ? (
@@ -277,7 +277,7 @@ export function Tunnel({ onOpen, toggle }: { onOpen: OpenProject; toggle: ReactN
           <div className="hud__main">
             <p className="hud__kind">
               {t(project.kind)}
-              <span>{domainOf(project.url)}</span>
+              <span>{placeOf(project, lang)}</span>
             </p>
             <h3 className="hud__name" aria-label={project.name}>
               {name}
@@ -299,9 +299,11 @@ export function Tunnel({ onOpen, toggle }: { onOpen: OpenProject; toggle: ReactN
               >
                 {t(COPY.work.open)}
               </button>
-              <a className="btn" href={project.url} target="_blank" rel="noopener noreferrer" tabIndex={intro ? -1 : 0}>
-                {t(COPY.work.visit)}
-              </a>
+              {project.url && (
+                <a className="btn" href={project.url} target="_blank" rel="noopener noreferrer" tabIndex={intro ? -1 : 0}>
+                  {t(COPY.work.visit)}
+                </a>
+              )}
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { COPY } from '../data/copy';
-import { PROJECTS, domainOf } from '../data/projects';
+import { PROJECTS, placeOf } from '../data/projects';
 import { useI18n } from '../lib/i18n';
 import { lockScroll, prefersReducedMotion } from '../lib/scroll';
 import { shotsFor } from '../lib/shots';
@@ -24,7 +24,7 @@ function insetFrom(r: DOMRect | null) {
 
 /** Ficha a pantalla completa: se abre desde el rectángulo de la ventana pulsada. */
 export function CaseView({ index, origin, onClose, onNavigate }: Props) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const project = PROJECTS[index];
   const shots = shotsFor(project.slug);
   const root = useRef<HTMLDivElement>(null);
@@ -151,10 +151,14 @@ export function CaseView({ index, origin, onClose, onNavigate }: Props) {
               <li key={tag}>{tag}</li>
             ))}
           </ul>
-          <a className="btn btn--solid case__visit" href={project.url} target="_blank" rel="noopener noreferrer">
-            {t(COPY.work.visit)}
-            <span className="case__domain">{domainOf(project.url)}</span>
-          </a>
+          {project.url ? (
+            <a className="btn btn--solid case__visit" href={project.url} target="_blank" rel="noopener noreferrer">
+              {t(COPY.work.visit)}
+              <span className="case__domain">{placeOf(project, lang)}</span>
+            </a>
+          ) : (
+            <p className="case__private">{t(COPY.cas.private)}</p>
+          )}
         </div>
         <div className="case__nav">
           <button type="button" className="btn btn--ghost" onClick={() => onNavigate(-1)}>
@@ -173,13 +177,13 @@ export function CaseView({ index, origin, onClose, onNavigate }: Props) {
         <div className="frame__bar">
           <span className="frame__url">
             <i className={mode === 'live' ? 'live' : ''} />
-            {domainOf(project.url)}
+            {placeOf(project, lang)}
           </span>
           <div className="seg" role="group" aria-label={t(COPY.cas.mode)}>
             <button type="button" aria-pressed={mode === 'shot'} disabled={!shots.full} onClick={() => setMode('shot')}>
               {t(COPY.cas.shot)}
             </button>
-            <button type="button" aria-pressed={mode === 'live'} disabled={!canEmbed} onClick={() => setMode('live')}>
+            <button type="button" aria-pressed={mode === 'live' && canEmbed} disabled={!canEmbed} onClick={() => setMode('live')}>
               {t(COPY.cas.live)}
             </button>
           </div>
@@ -223,7 +227,8 @@ export function CaseView({ index, origin, onClose, onNavigate }: Props) {
           </div>
         </div>
         <p className="frame__note">
-          {mode === 'live' ? t(COPY.cas.liveNote) : t(COPY.cas.shotNote)} <span className="only-fine">{t(COPY.cas.keys)}</span>
+          {mode === 'live' && canEmbed ? t(COPY.cas.liveNote) : image ? t(COPY.cas.shotNote) : t(COPY.cas.noShot)}{' '}
+          <span className="only-fine">{t(COPY.cas.keys)}</span>
         </p>
       </div>
     </div>

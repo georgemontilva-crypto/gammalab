@@ -561,6 +561,136 @@ html.has-cursor * {
   font-weight: 700;
 }
 
+/* Descarga del CV: píldora junto al idioma, con el mismo lenguaje que .lang */
+.cvdl {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.cvdl__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0 0.55em 0 0.7em;
+  font-weight: 700;
+  color: var(--bone);
+}
+
+.cvdl a {
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+  color: var(--mute);
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.cvdl a.on {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.cvdl a:hover,
+.cvdl a:focus-visible {
+  background: var(--brand);
+  color: var(--ink);
+}
+
+.cv-arrow {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+}
+
+.nav.on-brand .cvdl {
+  border-color: rgba(7, 3, 10, 0.45);
+}
+
+.nav.on-brand .cvdl__label,
+.nav.on-brand .cvdl a,
+.nav.on-brand .cvdl a.on {
+  color: var(--ink);
+}
+
+.nav.on-brand .cvdl a:hover,
+.nav.on-brand .cvdl a:focus-visible {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+/* Bloque grande: menú del teléfono y contacto */
+.cvblock {
+  display: grid;
+  gap: 12px;
+}
+
+.cvblock__title {
+  display: grid;
+  gap: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.cvblock__title span {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.cvblock__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cvblock .btn span {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.menu__cv {
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  animation: menu-in 0.5s var(--ease) 0.2s both;
+}
+
+.menu__cv .cvblock__title {
+  color: var(--bone);
+}
+
+.menu .menu__cv a {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  animation: none;
+}
+
+.menu .menu__cv a.btn--solid {
+  font-weight: 700;
+}
+
+.contact .cvblock {
+  margin-top: clamp(10px, 2vh, 22px);
+  padding-top: clamp(18px, 3vh, 28px);
+  border-top: 1px solid rgba(7, 3, 10, 0.22);
+  max-width: 560px;
+}
+
+.contact .cvblock .btn {
+  min-height: 46px;
+  font-size: 13.5px;
+}
+
 .nav__burger {
   display: none;
   min-height: 40px;
@@ -636,6 +766,9 @@ html.has-cursor * {
 }
 
 @media (max-width: 760px) {
+  .cvdl {
+    display: none;
+  }
   .nav__links {
     display: none;
   }
@@ -1503,6 +1636,16 @@ html.has-cursor * {
   text-overflow: ellipsis;
   font-weight: 400;
   opacity: 0.7;
+}
+
+.case__private {
+  max-width: 40ch;
+  margin-top: 6px;
+  padding: 0.8em 1.1em;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--mute);
 }
 
 .case__nav {

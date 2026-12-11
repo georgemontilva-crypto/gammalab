@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { OpenProject } from '../App';
 import { COPY } from '../data/copy';
-import { PROJECTS, domainOf } from '../data/projects';
+import { PROJECTS, placeOf } from '../data/projects';
 import { useI18n } from '../lib/i18n';
 import { shotsFor } from '../lib/shots';
 import { Cover } from './Cover';
@@ -14,7 +14,7 @@ const N = PROJECTS.length;
  * no hay cálculo por fotograma ni imágenes pesadas.
  */
 export function Deck({ onOpen }: { onOpen: OpenProject }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const track = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -89,7 +89,7 @@ export function Deck({ onOpen }: { onOpen: OpenProject }) {
             >
               <span className="card__bar">
                 <i />
-                <span>{domainOf(p.url)}</span>
+                <span>{placeOf(p, lang)}</span>
               </span>
               <span className="card__view">
                 {img ? (
