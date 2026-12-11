@@ -116,11 +116,10 @@ export const CV = {
 
   skillsTitle: c('Habilidades', 'Skills'),
   skills: [
-    { group: c('Lenguajes', 'Languages'), items: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'SQL'] },
+    { group: c('Lenguajes', 'Languages'), items: ['TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'] },
     { group: c('Frontend', 'Frontend'), items: ['React', 'Vite', 'Tailwind CSS', 'WebGL', 'PWA'] },
     { group: c('Backend y datos', 'Backend and data'), items: ['Node.js', 'Express', 'tRPC', 'Drizzle ORM', 'MySQL', 'PostgreSQL'] },
     { group: c('Escritorio y móvil', 'Desktop and mobile'), items: ['Tauri', c('Apps instalables', 'Installable apps'), 'WebRTC'] },
-    { group: c('Servicios', 'Services'), items: ['Railway', 'Cloudflare R2', 'Stripe', 'Resend', 'GitHub Actions', 'Claude API'] },
     {
       group: c('Diseño', 'Design'),
       items: [
